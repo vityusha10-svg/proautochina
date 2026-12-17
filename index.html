@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ProAutoChina — автомобили из Китая, Кореи, Японии, Европы и ОАЭ под ключ</title>
+<meta name="description" content="Автомобили из Китая, Кореи, Японии, Европы и ОАЭ под ключ: выкуп, доставка, таможня, СБКТС и ЭПТС. Цена складывается из понятных частей — считайте на калькуляторе за минуту.">
+<link rel="apple-touch-icon" href="img/6.jpg"><link rel="icon" href="img/6.jpg"><link data-old-icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='11' fill='%23ff4d1c'/%3E%3Cpath d='M13 11l7 8-7 8' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21.5 11l7 8-7 8' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' opacity='.5'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#08090b; --bg2:#0e1013; --card:#121519; --line:#22262c;
+  --ink:#f4f5f7; --mut:#98a0aa; --acc:#ff4d1c; --acc2:#ff7a45; --ok:#3ddc97;
+  --r:18px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s;background:transparent}
+header.on{background:rgba(8,9,11,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:26px;height:74px}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:19px;display:flex;align-items:baseline;gap:2px}
+.logo i{color:var(--acc);font-style:normal}
+.logo small{display:block;font-weight:600;font-size:10px;letter-spacing:.22em;color:var(--mut);margin-left:8px}
+nav.hn{display:flex;gap:24px;margin-left:auto;font-size:14.5px;color:#c8ccd2}
+nav.hn a{opacity:.82;transition:.2s}
+nav.hn a:hover{opacity:1;color:#fff}
+.hd .btn{height:42px;padding:0 18px;font-size:14px}
+@media(max-width:1080px){nav.hn{display:none}.hd{height:64px;gap:10px}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;height:54px;padding:0 26px;
+  border-radius:14px;border:1px solid transparent;background:var(--acc);color:#fff;font-weight:650;
+  font-size:16px;cursor:pointer;transition:transform .18s,box-shadow .25s,background .2s;white-space:nowrap;
+  box-shadow:0 10px 30px -12px rgba(255,77,28,.7)
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px -14px rgba(255,77,28,.85);background:#ff5a2b}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;border-color:#333941;color:var(--ink);box-shadow:none}
+.btn.ghost:hover{border-color:#5a626c;background:#14171b}
+.btn.sm{height:42px;padding:0 16px;font-size:14px;border-radius:12px}
+.hdr-act{display:flex;align-items:center;gap:8px;margin-left:auto}
+.hdr-act .btn{height:42px;padding:0 15px;font-size:14px;border-radius:12px;gap:7px}
+@media(max-width:1080px){.hdr-act .btn{height:38px;padding:0 11px;font-size:12.5px;gap:5px;border-radius:10px}.hdr-act .ico{font-size:13px}}
+
+/* ---------- логотип ---------- */
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo svg{width:38px;height:38px;flex:0 0 auto;display:block}
+.lg-badge{height:46px;padding:0 9px;background:#f4f6f8;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.lg-badge img{height:34px;width:auto;display:block}
+@media(max-width:430px){.lg-badge{height:40px;padding:0 7px;border-radius:10px}.lg-badge img{height:28px}}
+.lg-txt{display:flex;flex-direction:column;line-height:1.05}
+.lg-txt b{font-weight:800;letter-spacing:-.02em;font-size:19px}
+.lg-txt b i{color:var(--acc);font-style:normal}
+.lg-txt small{font-size:9px;font-weight:600;letter-spacing:.19em;text-transform:uppercase;color:var(--mut);margin-top:4px;white-space:nowrap}
+@media(max-width:1120px){.lg-txt small{display:none}}
+@media(max-width:420px){.lg-txt b{font-size:16px}.logo svg{width:32px;height:32px}}
+
+/* ---------- страны ---------- */
+.geo{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0b0d10}
+.geo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 22px;font-size:13.5px;color:#aeb5bd}
+.geo-i{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid #23282f;border-radius:999px;background:#101317}
+.geo-i b{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.geo-note{margin-left:auto;font-size:12.5px;color:#7d858f}
+
+/* ---------- видео ---------- */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+@media(max-width:820px){.vgrid{grid-template-columns:1fr}}
+.vcard{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.vwrap{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#191d23,#0d0f12);display:grid;place-items:center;overflow:hidden}
+.vwrap img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vplay{position:relative;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,77,28,.92);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(255,77,28,.9);transition:.2s}
+.vplay:hover{transform:scale(1.06)}
+.vcap{padding:16px 18px 18px}
+.vcap b{display:block;font-size:16.5px;letter-spacing:-.01em}
+.vcap span{display:block;font-size:13.5px;color:var(--mut);margin-top:3px}
+.vhint{position:absolute;bottom:10px;left:10px;right:10px;font-size:11.5px;color:#ffb59c;text-align:center;background:rgba(8,9,11,.72);border:1px solid rgba(255,77,28,.35);border-radius:9px;padding:6px 8px;display:none}
+.vcard.empty .vhint{display:block}
+
+/* ---------- привезённые ---------- */
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.dcard .dwrap{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#191d23,#0d0f12);display:grid;place-items:center;overflow:hidden}
+.dcard .dwrap img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.dcard .dwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dcard .dbtn{position:relative;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(8,9,11,.6);color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.dcard .din{padding:15px 17px 17px}
+.dcard h3{margin:0 0 3px;font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.dcard .dmeta{margin:0;font-size:13px;color:var(--mut)}
+.dcard .dbadge{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;background:rgba(61,220,151,.12);color:#7ff0c0;border:1px solid rgba(61,220,151,.3)}
+
+/* ---------- редактор ---------- */
+body.editing [contenteditable="true"]{outline:1px dashed rgba(255,77,28,.55);outline-offset:3px;border-radius:4px}
+body.editing [contenteditable="true"]:focus{outline:2px solid var(--acc);background:rgba(255,77,28,.07)}
+body.editing .car,body.editing .dcard,body.editing .vcard{position:relative}
+body.editing .car::after,body.editing .dcard::after,body.editing .vcard::after{content:"";position:absolute;inset:0;pointer-events:none;border:1px dashed rgba(255,77,28,.35);border-radius:20px}
+.ed-x{position:absolute;top:8px;right:8px;z-index:5;width:28px;height:28px;border-radius:50%;border:0;background:#ff4d1c;color:#fff;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 6px 16px -6px #000}
+.ed-img{position:absolute;bottom:8px;right:8px;z-index:5;height:26px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(8,9,11,.78);color:#fff;font-size:11.5px;cursor:pointer}
+.ed-bar{position:fixed;left:0;right:0;bottom:0;z-index:200;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,11,13,.96);border-top:1px solid #2a2f36;backdrop-filter:blur(12px)}
+.ed-bar .ed-t{font-size:12.5px;color:#98a0aa;margin-right:auto}
+.ed-bar button{height:40px;padding:0 14px;border-radius:11px;border:1px solid #333941;background:#14171b;color:#e9ecef;font-size:13.5px;cursor:pointer;font-weight:600}
+.ed-bar button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.ed-bar button:hover{border-color:#5a626c}
+body.editing{padding-bottom:76px}
+.ed-fab{position:fixed;left:16px;bottom:16px;z-index:150;width:44px;height:44px;border-radius:50%;border:1px solid #333941;background:rgba(20,23,27,.9);color:#c8ccd2;font-size:17px;cursor:pointer;display:none;place-items:center;backdrop-filter:blur(8px)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 55%;filter:saturate(.9) contrast(1.05)}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(120% 90% at 15% 45%,rgba(8,9,11,.97) 0%,rgba(8,9,11,.86) 38%,rgba(8,9,11,.35) 70%,rgba(8,9,11,.55) 100%),
+    linear-gradient(180deg,rgba(8,9,11,.9) 0%,rgba(8,9,11,.15) 30%,rgba(8,9,11,.9) 96%);
+}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:50px;align-items:center}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:34px}.hero{min-height:auto;padding-top:104px}}
+
+.kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 11px;border:1px solid #2b3037;border-radius:999px;background:rgba(20,23,28,.6);font-size:13px;color:#cfd4da;backdrop-filter:blur(6px)}
+.kicker b{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(61,220,151,.16)}
+h1{font-size:clamp(38px,5.6vw,74px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 0;font-weight:800}
+h1 em{font-style:normal;color:var(--acc);position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.09em;background:linear-gradient(90deg,var(--acc),rgba(255,77,28,0));border-radius:4px}
+.lead{font-size:clamp(16px,1.5vw,19px);color:#b9c0c8;max-width:52ch;margin:22px 0 0}
+.hero-cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero-note{margin-top:16px;font-size:13.5px;color:#8c949d}
+
+/* карточка-якорь */
+.anchor{
+  background:linear-gradient(160deg,rgba(24,27,32,.94),rgba(14,16,19,.94));
+  border:1px solid #2a2f36;border-radius:22px;padding:24px;backdrop-filter:blur(14px);
+  box-shadow:0 30px 70px -40px #000,inset 0 1px 0 rgba(255,255,255,.05)
+}
+.anchor .car-name{font-size:20px;font-weight:700;margin:12px 0 3px;letter-spacing:-.01em}
+.anchor .car-meta{font-size:13.5px;color:var(--mut)}
+.anchor .big{font-size:clamp(30px,3.4vw,42px);font-weight:800;letter-spacing:-.03em;margin-top:18px;font-variant-numeric:tabular-nums}
+.anchor .big small{font-size:13px;font-weight:600;color:var(--mut);letter-spacing:0;display:block;margin-top:4px}
+.brk{display:grid;gap:7px;margin-top:18px;padding-top:16px;border-top:1px dashed #2b3037;font-size:14px}
+.brk div{display:flex;justify-content:space-between;gap:10px;color:#aeb5bd}
+.brk b{color:#e9ecef;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- sections ---------- */
+section{position:relative}
+section[id]{scroll-margin-top:92px}
+.sec{padding:92px 0}
+@media(max-width:700px){.sec{padding:64px 0}}
+h2{font-size:clamp(27px,3.5vw,44px);line-height:1.08;letter-spacing:-.03em;margin:14px 0 0;font-weight:800}
+.sub{color:#a7aeb7;max-width:56ch;margin:14px 0 0;font-size:16px}
+.head{display:flex;justify-content:space-between;gap:40px;align-items:flex-end;flex-wrap:wrap}
+@media(max-width:700px){.head{gap:14px}.head .sub{margin-top:2px}}
+
+/* три преимущества */
+.tr3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+@media(max-width:860px){.tr3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:.25s}
+.card:hover{border-color:#333a43;transform:translateY(-3px)}
+.card h3{margin:14px 0 8px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.card p{margin:0;color:#a5acb5;font-size:15px}
+.ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(255,77,28,.12);border:1px solid rgba(255,77,28,.28);font-size:20px}
+.card.acc{border-color:rgba(255,77,28,.34);background:linear-gradient(180deg,rgba(255,77,28,.09),rgba(255,77,28,.02))}
+.card .pill{display:inline-block;margin-top:14px;padding:5px 11px;border-radius:999px;background:rgba(255,77,28,.14);color:#ffb59c;font-size:12.5px;font-weight:600}
+
+/* пример */
+.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center}
+@media(max-width:940px){.ex{grid-template-columns:1fr;gap:32px}}
+.ex-card{background:linear-gradient(165deg,#15181d,#0d0f12);border:1px solid #262b32;border-radius:22px;padding:26px;box-shadow:0 40px 80px -50px #000}
+.ex-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed #242931;font-size:14.5px;color:#aab1ba}
+.ex-row b{color:#eef1f4;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ex-row:last-of-type{border:0}
+.ex-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:16px;border-top:1px solid #2b3037;font-weight:700;font-size:17px}
+.ex-tot b{font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff}
+.ex-big{font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-.035em;margin-top:8px;font-variant-numeric:tabular-nums}
+.ex-big span{color:var(--acc)}
+
+/* калькулятор */
+.calcwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:26px;margin-top:44px;align-items:start}
+@media(max-width:940px){.calcwrap{grid-template-columns:1fr}}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.f{margin-bottom:16px}
+.f label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:7px;letter-spacing:.02em}
+.f2row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select{
+  width:100%;height:50px;background:#0b0d10;border:1px solid #262b32;border-radius:13px;
+  padding:0 14px;font-size:16px;outline:none;transition:.18s;font-variant-numeric:tabular-nums;
+  appearance:none;-webkit-appearance:none
+}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2398a0aa' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,77,28,.14)}
+.hint{font-size:12.5px;color:#7d858f;margin-top:6px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.presets button{height:34px;padding:0 13px;border-radius:999px;background:#14171b;border:1px solid #2a2f36;font-size:13px;color:#c2c8d0;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--acc);color:#fff}
+.res{background:linear-gradient(165deg,#171a1f,#0d0f12);border:1px solid rgba(255,77,28,.3);border-radius:22px;padding:26px;position:sticky;top:88px}
+@media(max-width:940px){.res{position:static}}
+.res .lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.res .price{font-size:clamp(34px,4.4vw,48px);font-weight:800;letter-spacing:-.035em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.res .price span{color:var(--acc)}
+.res .per{font-size:13.5px;color:#939ba5}
+.bar{height:9px;border-radius:99px;overflow:hidden;display:flex;margin:20px 0 14px;background:#1b1f24}
+.bar i{display:block;height:100%}
+.lg{display:grid;gap:8px;font-size:13.5px}
+.lg div{display:flex;justify-content:space-between;color:#aab1ba;gap:10px}
+.lg b{color:#eef1f4;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:7px;vertical-align:1px}
+.warn{margin-top:14px;padding:11px 13px;border-radius:11px;background:rgba(255,77,28,.1);border:1px solid rgba(255,77,28,.28);color:#ffbda8;font-size:13px;line-height:1.45;display:none}
+.warn.on{display:block}
+.res .btn{width:100%;margin-top:18px}
+.res .small{font-size:12px;color:#7d858f;margin-top:10px;text-align:center}
+
+/* что входит */
+.inc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+@media(max-width:860px){.inc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.inc{grid-template-columns:1fr}}
+.inc .i{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:flex-start;transition:.22s}
+.inc .i:hover{border-color:#39404a;background:#15181d}
+.inc .n{font-family:ui-monospace,monospace;font-size:12px;color:var(--acc);padding-top:2px;min-width:22px}
+.inc b{display:block;font-size:15.5px;margin-bottom:3px}
+.inc p{margin:0;font-size:13.5px;color:#98a0aa;line-height:1.45}
+
+/* шаги */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;transition:.22s}
+.step:hover{transform:translateY(-3px);border-color:#39404a}
+.step b{font-family:ui-monospace,monospace;font-size:12px;color:var(--acc);letter-spacing:.1em}
+.step h4{margin:12px 0 5px;font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.step p{margin:0;font-size:13.5px;color:#98a0aa;line-height:1.45}
+
+/* машины */
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+@media(max-width:900px){.cars{grid-template-columns:1fr}}
+.car{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.car:hover{transform:translateY(-4px);border-color:#3b424b;box-shadow:0 30px 60px -40px #000}
+.car .ph{aspect-ratio:16/10;overflow:hidden;background:#0b0d10}
+.car .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.car:hover .ph img{transform:scale(1.05)}
+.car .in{padding:18px 18px 20px}
+.car h3{margin:0 0 4px;font-size:17.5px;font-weight:700;letter-spacing:-.01em}
+.car .meta{margin:0;font-size:13px;color:var(--mut)}
+.car .foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px dashed #242931}
+.car .foot small{font-size:12px;color:#7d858f;display:block}
+.car .foot b{font-size:15px;color:#ffb59c}
+
+/* финал */
+.final{background:linear-gradient(180deg,#0b0d10,#12070a 60%,#0b0d10);border-top:1px solid #1c2026;border-bottom:1px solid #1c2026}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:50px;align-items:center}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr;gap:28px}}
+.cl{display:grid;gap:10px;margin-top:26px}
+.cl a{display:flex;align-items:center;gap:13px;padding:15px 16px;background:rgba(255,255,255,.03);border:1px solid #23282f;border-radius:14px;transition:.2s;font-size:15px}
+.cl a:hover{background:rgba(255,77,28,.08);border-color:rgba(255,77,28,.4);transform:translateX(3px)}
+.cl a span{color:var(--mut);font-size:12px;display:block;margin-top:2px;letter-spacing:.02em}
+.cl .k{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#191d22;border:1px solid #2a3037;font-size:16px;flex:0 0 auto}
+
+footer{padding:34px 0 44px;color:#6f777f;font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+/* мобильная панель */
+.mob{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,11,13,.94);border-top:1px solid #22262c;backdrop-filter:blur(12px)}
+.mob .btn{flex:1;height:48px;font-size:15px}
+@media(max-width:760px){.mob{display:flex}body{padding-bottom:72px}}
+
+/* анимации появления отключены: контент всегда виден */
+.rv{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap hd">
+    <a class="logo" href="#top" title="ProAutoChina">
+      <span class="lg-badge"><img src="img/4.jpg" alt="ProAutoChina"></span>
+      <span class="lg-txt"><b>PRO<i>·</i>АВТО</b><small>Китай · Корея · Япония · Европа · ОАЭ</small></span>
+    </a>
+    <nav class="hn">
+      <a href="#video">Приветствие</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#what">Что входит</a>
+      <a href="#cars">В работе</a>
+    </nav>
+    <div class="hdr-act">
+      <a class="btn sm" href="https://wa.me/79608402183" target="_blank" rel="noopener"><span class="ico">💬</span><span class="lbl">WhatsApp</span></a>
+      <a class="btn sm ghost" href="https://t.me/ProAvtoChina" target="_blank" rel="noopener"><span class="ico">✈️</span><span class="lbl">Telegram</span></a>
+      <a class="btn sm ghost" href="https://max.ru/channel_ProAutoChina" target="_blank" rel="noopener"><span class="ico">🅜</span><span class="lbl">MAX</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="img/1.jpg" alt="Автомобиль из Китая">
+  </div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><b></b> Привожу машины из Китая с 2019 года</div>
+        <h1>Машина из Китая.<br>Цена известна <em>до оплаты</em>.</h1>
+        <p class="lead">Выкуп у поставщика, доставка, таможня, СБКТС и ЭПТС. Считаю под ключ — вы видите каждую цифру до того, как что-то решите.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#calc">Посчитать свою машину</a>
+          <a class="btn ghost" href="https://wa.me/79608402183" target="_blank" rel="noopener">Спросить в WhatsApp</a>
+          <a class="btn ghost" href="https://t.me/ProAvtoChina" target="_blank" rel="noopener">Спросить в Telegram</a>
+          <a class="btn ghost" href="https://max.ru/channel_ProAutoChina" target="_blank" rel="noopener">Спросить в MAX</a>
+        </div>
+        <div class="hero-note">Калькулятор считает по тем же формулам, что и таможня. Без звонков и «уточню у брокера».</div>
+      </div>
+
+      <div class="anchor" id="anchorCard">
+        <div class="mono">Пример · цена под ключ</div>
+        <div class="car-name">Volkswagen Sagitar 280TSI</div>
+        <div class="car-meta">2023 · 1.4 TSI · 150 л.с. · 1 395 см³ · 39 000 км</div>
+        <div class="big" id="anchorPrice">— ₽<small>до выдачи в вашем городе</small></div>
+        <div class="brk" id="anchorBrk"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- СТРАНЫ -->
+<section class="geo">
+  <div class="wrap geo-row">
+    <span class="geo-i">🇨🇳 Китай <b>основное</b></span>
+    <span class="geo-i">🇰🇷 Корея</span>
+    <span class="geo-i">🇯🇵 Япония</span>
+    <span class="geo-i">🇪🇺 Европа</span>
+    <span class="geo-i">🇦🇪 ОАЭ</span>
+    <span class="geo-note">Работаю с физлицами по всей России · выдача в любом городе, где есть таможенный пост</span>
+  </div>
+</section>
+
+<!-- ВИДЕО -->
+<section class="sec" id="video">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="mono">Приветствие</div>
+        <h2>Как я ищу машины в Китае</h2>
+      </div>
+      <p class="sub">Две короткие записи с площадок: как объезжаю стоянки по стране и откуда забираю лоты у партнёров.</p>
+    </div>
+    <div class="vgrid">
+      <figure class="vcard empty" data-video="">
+        <div class="vwrap">
+          <button class="vplay" type="button" aria-label="Смотреть">▶</button>
+          <div class="vhint">скоро здесь будет видео</div>
+        </div>
+        <figcaption class="vcap"><b>Ищу машины по всему Китаю</b><span>как выбираю лоты и проверяю историю</span></figcaption>
+      </figure>
+      <figure class="vcard empty" data-video="">
+        <div class="vwrap">
+          <button class="vplay" type="button" aria-label="Смотреть">▶</button>
+          <div class="vhint">скоро здесь будет видео</div>
+        </div>
+        <figcaption class="vcap"><b>Стоянка партнёров в Китае</b><span>откуда забираю машины: осмотр на месте</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ПРИЧИНЫ -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="mono">Главное</div>
+        <h2>Три вещи, которые решают цену</h2>
+      </div>
+      <p class="sub">Машина стоит не «сколько сказали», а столько, сколько выходит по тарифам. Вот что двигает итог сильнее всего.</p>
+    </div>
+    <div class="tr3">
+      <div class="card acc rv">
+        <div class="ico">⚡</div>
+        <h3>160 л.с. — граница</h3>
+        <p>До 160 л.с. и объёма до 3 л утильсбор по льготе физлица: 3 400 ₽ или 5 200 ₽. Выше — уже миллионы. Поэтому подбираю версию, которая проходит по льготе.</p>
+        <span class="pill">Экономия до 2–3 млн ₽</span>
+      </div>
+      <div class="card rv">
+        <div class="ico">📄</div>
+        <h3>Оформление на вас</h3>
+        <p>Инвойс от поставщика, таможенное оформление на физлицо, СБКТС и ЭПТС сразу на ваше имя. Машина не «висит» на посреднике.</p>
+      </div>
+      <div class="card rv">
+        <div class="ico">🕒</div>
+        <h3>30–50 дней до выдачи</h3>
+        <p>Срок от оплаты лота до ключей. Каждый этап виден: выкуп, автовоз, граница, таможня, выдача.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПРИМЕР РАСЧЁТА -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap ex">
+    <div class="rv">
+      <div class="mono">Прозрачно</div>
+      <h2>Из чего складывается цена</h2>
+      <p class="lead" style="margin-top:16px">Никакой «магии числа». Пять понятных частей, каждая видна в расчёте — и вы можете проверить любую.</p>
+      <div class="hero-cta" style="margin-top:26px">
+        <a class="btn" href="#calc">Считать свою</a>
+        <a class="btn ghost" href="https://t.me/ProAvtoChina" target="_blank" rel="noopener">Смотреть лоты в Telegram</a>
+        <a class="btn ghost" href="https://max.ru/channel_ProAutoChina" target="_blank" rel="noopener">Смотреть лоты в MAX</a>
+      </div>
+    </div>
+    <div class="ex-card rv">
+      <div class="mono" style="margin-bottom:8px">Volkswagen Sagitar 2023 · 150 л.с.</div>
+      <div class="ex-row"><span>Авто в Китае, $18 790</span><b id="exAuto">—</b></div>
+      <div class="ex-row"><span>Доставка до России, $2 500</span><b id="exDel">—</b></div>
+      <div class="ex-row"><span>Пошлина, 1 395 см³</span><b id="exDuty">—</b></div>
+      <div class="ex-row"><span>Утильсбор по льготе</span><b id="exUtil">—</b></div>
+      <div class="ex-row"><span>Брокер, СБКТС, ЭПТС, работа</span><b id="exBrok">—</b></div>
+      <div class="ex-tot"><span>Под ключ</span><b id="exTot">—</b></div>
+      <div class="mono" style="margin-top:10px">курс на день расчёта · таможня по ЦБ, оплата инвойса по курсу банка</div>
+    </div>
+  </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+<section class="sec" id="calc" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="mono">Калькулятор</div>
+        <h2>Сколько будет под ключ</h2>
+      </div>
+      <p class="sub">Вставьте цену лота — в долларах или юанях, укажите объём и мощность. Остальное посчитаю сам.</p>
+    </div>
+
+    <div class="calcwrap">
+      <div class="calc rv">
+        <div class="f">
+          <label>Цена в Китае</label>
+          <div class="f2row">
+            <input id="cIn" type="number" inputmode="numeric" value="18790" placeholder="18 790">
+            <select id="cCur"><option value="usd">$ доллары</option><option value="cny">¥ юани</option></select>
+          </div>
+          <div class="presets">
+            <button data-p="96000" data-cur="cny">¥96 000</button>
+            <button data-p="118000" data-cur="cny">¥118 000</button>
+            <button data-p="18790" data-cur="usd">$18 790</button>
+            <button data-p="22500" data-cur="usd">$22 500</button>
+          </div>
+        </div>
+        <div class="f2row">
+          <div class="f"><label>Объём, см³</label><input id="cCc" type="number" inputmode="numeric" value="1395"></div>
+          <div class="f"><label>Мощность, л.с.</label><input id="cHp" type="number" inputmode="numeric" value="150"></div>
+        </div>
+        <div class="f2row">
+          <div class="f"><label>Год выпуска</label><input id="cYear" type="number" inputmode="numeric" value="2022"></div>
+          <div class="f"><label>Тип</label><select id="cType"><option value="ice">Бензин / дизель</option><option value="hev">Гибрид HEV / PHEV</option><option value="erev">Гибрид с генератором</option><option value="bev">Электро</option></select></div>
+        </div>
+        <div class="f" id="kwWrap" style="display:none"><label>30-мин мощность, кВт — из ЭПТС (для электро и EREV)</label><input id="cKw" type="number" inputmode="decimal" placeholder="если не знаете — оставьте пусто, посчитаю по пиковой"></div>
+        <div class="hint" id="rateHint">курс ЦБ загружается…</div>
+      </div>
+
+      <div class="res rv">
+        <div class="lbl">Цена под ключ</div>
+        <div class="price" id="rPrice">— <span>₽</span></div>
+        <div class="per" id="rPer">до выдачи в вашем городе</div>
+        <div class="bar" id="rBar"></div>
+        <div class="lg" id="rBrk"></div>
+        <div class="warn" id="rWarn"></div>
+        <a class="btn" href="https://wa.me/79608402183" target="_blank" rel="noopener">Забрать эту цену в WhatsApp</a>
+        <div class="small">Ориентир на сегодня. Итог фиксируется на день оплаты лота.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЧТО ВХОДИТ -->
+<section class="sec" id="what" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="mono">Включено</div>
+        <h2>Одна сумма — всё до выдачи</h2>
+      </div>
+      <p class="sub">Ничего не добавляется по дороге. В цену уже входит всё, что перечислено ниже.</p>
+    </div>
+    <div class="inc">
+      <div class="i rv"><div class="n">01</div><div><b>Автомобиль</b><p>Выкуп у поставщика по выбранному лоту, инвойс на ваше имя.</p></div></div>
+      <div class="i rv"><div class="n">02</div><div><b>Доставка до России</b><p>Автовоз и фура, страхование груза на время перевозки.</p></div></div>
+      <div class="i rv"><div class="n">03</div><div><b>Пошлина, акциз, НДС</b><p>По возрасту, объёму и стоимости. У электро и гибридов с генератором — совокупный платёж, как в декларации.</p></div></div>
+      <div class="i rv"><div class="n">04</div><div><b>Утильсбор</b><p>По льготе физлица: до 3 л и 160 л.с., а у электро — до 80 л.с. по 30-минутной мощности.</p></div></div>
+      <div class="i rv"><div class="n">05</div><div><b>СБКТС и ЭПТС</b><p>Сертификат и электронный ПТС — сразу на ваше имя.</p></div></div>
+      <div class="i rv"><div class="n">06</div><div><b>Доставка до вашего города</b><p>От таможни до вашего адреса — в любой город России.</p></div></div>
+    </div>
+    <p class="sub" style="margin-top:20px;font-size:14px;color:#7d858f">Не входит: постановка на учёт в ГИБДД и ОСАГО — это вы сами, примерно 3 000 ₽.</p>
+  </div>
+</section>
+
+<!-- КАК РАБОТАЕТ -->
+<section class="sec" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="mono">Порядок</div>
+        <h2>Четыре шага</h2>
+      </div>
+      <p class="sub">От сообщения до ключей. На каждом шаге вы понимаете, что происходит и сколько это стоит.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><b>01</b><h4>Заявка</h4><p>Бюджет и что важно: кузов, мощность, комплектация.</p></div>
+      <div class="step rv"><b>02</b><h4>3–5 лотов</h4><p>Фото, видео и отчёт по VIN с китайских площадок.</p></div>
+      <div class="step rv"><b>03</b><h4>Оплата поставщику</h4><p>Инвойс на ваше имя, дальше веду сделку сам.</p></div>
+      <div class="step rv"><b>04</b><h4>Выдача</h4><p>30–50 дней, документы на руках, номера — в ГИБДД.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- МАШИНЫ -->
+<section class="sec" id="cars" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="mono">В наличии и в пути</div>
+        <h2>Что сейчас в работе</h2>
+      </div>
+      <p class="sub">Цену каждой считаю под ключ в калькуляторе — или пришлите лот, посчитаю за пару минут.</p>
+    </div>
+    <div class="cars">
+      <a class="car rv" href="https://wa.me/79608402183" target="_blank" rel="noopener">
+        <div class="ph"><img src="img/3.jpg" alt="BYD Yuan UP"></div>
+        <div class="in">
+          <h3>BYD Yuan UP</h3>
+          <p class="meta">2024 · электро, 177 л.с. · 8 900 км</p>
+          <div class="foot"><small>цена под ключ</small><b>по запросу →</b></div>
+        </div>
+      </a>
+      <a class="car rv" href="https://wa.me/79608402183" target="_blank" rel="noopener">
+        <div class="ph"><img src="img/5.jpg" alt="Changan Qiyuan Q05"></div>
+        <div class="in">
+          <h3>Changan Qiyuan Q05 506 Max+</h3>
+          <p class="meta">2025 · электро, 163 л.с. · запас 506 км</p>
+          <div class="foot"><small>цена под ключ</small><b>по запросу →</b></div>
+        </div>
+      </a>
+      <a class="car rv" href="https://wa.me/79608402183" target="_blank" rel="noopener">
+        <div class="ph"><img src="img/2.jpg" alt="Mercedes A180"></div>
+        <div class="in">
+          <h3>Mercedes A180</h3>
+          <p class="meta">2022 · 1.3T, 136 л.с. · панорама</p>
+          <div class="foot"><small>цена под ключ</small><b>по запросу →</b></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ФИНАЛ -->
+<section class="sec final">
+  <div class="wrap fgrid">
+    <div>
+      <div class="mono">Связь</div>
+      <h2>Пришлите лот — посчитаю<br>за пару минут</h2>
+      <p class="sub">Скиньте ссылку или текст объявления с китайской площадки. Отвечу с ценой под ключ и тем, что по этой машине важно.</p>
+    </div>
+    <div class="cl">
+      <a href="https://wa.me/79608402183" target="_blank" rel="noopener"><span class="k">💬</span><div>WhatsApp<span>8 960 840-21-83</span></div></a>
+      <a href="https://t.me/ProAvtoChina" target="_blank" rel="noopener"><span class="k">✈️</span><div>Telegram<span>@ProAvtoChina · лоты и расчёты</span></div></a>
+      <a href="https://max.ru/channel_ProAutoChina" target="_blank" rel="noopener"><span class="k">🅜</span><div>MAX<span>канал · лоты и расчёты</span></div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© <span id="yr">2026</span> ProAutoChina · автомобили из Китая под ключ</span>
+  <span>Работаю с физлицами по всей России · выдача там, где есть таможня</span>
+</footer>
+
+</main>
+
+<div class="mob">
+  <a class="btn" href="https://wa.me/79608402183" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn ghost" href="#calc">Калькулятор</a>
+</div>
+
+<script>
+/* ================= данные ================= */
+var R = {usd:83.36, eur:89.65, cny:12.37};      /* курс ЦБ — только таможня, обновится из сети */
+var USDCNY = 6.71;          /* обмен $ → ¥ (investing.com) */
+var VTB_RATE = 12.56;       /* ₽ за ¥ — оплата инвойса через ВТБ */
+var DELIVERY_RATE = 85;     /* ₽ за $ — доставка */
+var DELIVERY_USD = 2500, BROKER = 80000, COMMISSION = 100000;
+
+/* пошлина: авто младше 3 лет — процент от стоимости в € с минимумом €/см³ */
+var DUTY_NEW = [[8500,0.54,2.5],[16700,0.48,3.5],[42300,0.48,5.5],[84500,0.48,7.5],[169000,0.48,15],[Infinity,0.48,20]];
+/* 3–5 лет и старше 5 — €/см³ по объёму */
+var P35 = [[0,1.5],[1000,1.7],[1500,2.5],[1800,2.7],[2300,3.0],[3000,3.6]];
+var P5  = [[0,3.0],[1000,3.2],[1500,3.5],[1800,4.8],[2300,5.0],[3000,5.7]];
+/* сбор за таможенное оформление по стоимости авто */
+var SBOR = [[0,1231],[200000,2462],[450000,4924],[1200000,13541],[2700000,18465],[4200000,21344],[5500000,49240],[10000000,73860]];
+
+/* утильсбор 2026: 20 000 ₽ × коэффициент. Строки — мощность, столбцы — объём [до 3 лет, от 3 лет] */
+var UT_HP = [160,190,220,250,280,310,340,370,400,430,460,500,9999];
+var UT = [
+  [297600,552000,   800800,1408800, 2250400,3407200, 2584000,3956200, 3290600,4325800],
+  [307200,568600,   900000,1492800, 2306800,3456000, 2635200,4000800, 3345600,4389600],
+  [316800,585600,   952800,1584000, 2364000,3501600, 2688000,4044000, 3403200,4456800],
+  [324000,602400,  1010400,1677600, 2402400,3552000, 2743200,4087200, 3460800,4524000],
+  [345600,602400,  1142400,1838400, 2520000,3660000, 2810400,4144800, 3530400,4627200],
+  [345600,602400,  1291200,2011200, 2620800,3770400, 2880000,4248000, 3600000,4732800],
+  [345600,602400,  1459200,2203200, 2726400,3873600, 3038400,4356000, 3727200,4992000],
+  [345600,602400,  1663200,2412000, 2834400,3981600, 3206400,4485600, 3857600,5268000],
+  [345600,602400,  1896000,2640000, 2949600,4094400, 3384000,4620000, 3993600,5558400],
+  [345600,602400,  2160000,2892000, 3067200,4209600, 3568800,4759200, 4132800,5863200],
+  [345600,602400,  2464800,3168000, 3189600,4327200, 3765600,4900800, 4276800,6187200],
+  [345600,602400,  2808000,3468000, 3316800,4447200, 3972000,5049600, 4425600,6528000],
+  [345600,602400,  3201600,3796800, 3448800,4572000, 4190400,5200800, 4581600,6885600]
+];
+/* электро и EREV: шаг по 30-минутной мощности, кВт (ПП 1291 в ред. 1713, тарифы 2026) */
+var UT_EV_KW = [58.84, 73.55, 95.61, 117.68, 139.75, 161.81, 183.88, 205.94, 1e9];
+var UT_EV = [[800800,1408800],[991200,1641600],[1317600,1912800],[1560000,2227200],[1848000,2594400],
+             [2193600,3024000],[2599200,3523200],[3079200,4104000],[3648000,4780800]];
+/* акциз по 30-минутной мощности (платит и физлицо), ставка НДС и пошлина на электро */
+var EXCISE = [[90,0],[150,64],[200,613],[300,1004],[400,1711],[500,1771],[1e9,1829]];
+var VAT_RATE = 0.22, EV_DUTY = 0.15;
+
+/* ================= расчёт ================= */
+function vlook(t,x){ var r=t[0]; for(var i=0;i<t.length;i++){ if(x>=t[i][0]) r=t[i]; } return r; }
+function ccGroup(cc){ return cc<=1000?0:cc<=2000?1:cc<=3000?2:cc<=3500?3:4; }
+function hpFromKw(kw){ return kw*1.35962; }
+function kwFromHp(hp){ return hp/1.35962; }
+function isElec(t){ return t==="bev" || t==="erev"; }
+function excise(hp30){ for(var i=0;i<EXCISE.length;i++){ if(hp30<=EXCISE[i][0]) return Math.round(EXCISE[i][1]*hp30); } return 0; }
+function duty(age, cc, auto){
+  if(age<3){
+    var eurCost = auto/R.eur, t = DUTY_NEW[DUTY_NEW.length-1];
+    for(var i=0;i<DUTY_NEW.length;i++){ if(eurCost<=DUTY_NEW[i][0]){ t=DUTY_NEW[i]; break; } }
+    return Math.max(eurCost*t[1], t[2]*cc)*R.eur;
+  }
+  return vlook(age<=5?P35:P5, cc)[1]*cc*R.eur;
+}
+function util(type, age, cc, hp, kw){
+  var y = age<3 ? 0 : 1;
+  if(isElec(type)){
+    if(!kw) kw = kwFromHp(hp)*0.45;
+    if(kw<=58.84) return age<3?3400:5200;
+    for(var i=0;i<UT_EV_KW.length;i++){ if(kw<=UT_EV_KW[i]) return UT_EV[i][y]; }
+    return UT_EV[UT_EV.length-1][y];
+  }
+  if(cc<=3000 && hp<=160) return age<3?3400:5200;
+  for(var j=0;j<UT_HP.length;j++){ if(hp<=UT_HP[j]) return UT[j][ccGroup(cc)*2+y]; }
+  return UT[UT.length-1][ccGroup(cc)*2+y];
+}
+function total(o){
+  /* цена приходит в $ или ¥; в инвойсе всегда юани, таможня считает свою стоимость по ЦБ */
+  var cnyInv = o.cur === "cny" ? o.raw : o.raw * USDCNY;
+  var payRub = cnyInv * VTB_RATE;                                     /* реальная оплата в Китай */
+  var customs = o.cur === "cny" ? cnyInv * R.cny : o.raw * R.usd;     /* таможенная стоимость по ЦБ */
+  var auto = payRub;
+  var age = o.year ? new Date().getFullYear() - o.year : 4;
+  if(age<0) age=0;
+  var elec = isElec(o.type);
+  var kw = o.kw || 0, kwEst = false;
+  if(elec && !kw && o.hp){ kw = kwFromHp(o.hp)*0.45; kwEst = true; }
+  var hp30 = kw ? hpFromKw(kw) : 0;
+  var d = elec ? customs*EV_DUTY : duty(age, o.cc, customs);
+  var exc = elec ? excise(hp30) : 0;
+  var vat = elec ? (customs + d + exc)*VAT_RATE : 0;
+  var u = util(o.type, age, o.cc, o.hp, kw);
+  var sbor = vlook(SBOR, customs)[1];
+  var del = DELIVERY_USD * DELIVERY_RATE;
+  var cost = auto + del + d + exc + vat + u + sbor + BROKER + COMMISSION;
+  var price = Math.ceil(cost/10000)*10000;
+  return {auto:auto, payRub:payRub, customs:customs, del:del, duty:d, excise:exc, vat:vat, util:u, sbor:sbor,
+          brok:BROKER, com:COMMISSION, cost:cost, price:price, age:age, elec:elec, kw:kw, kwEst:kwEst, hp30:hp30};
+}
+function money(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," "); }
+
+/* ================= пример-якорь ================= */
+function renderAnchor(){
+  var t = total({raw:18790, cur:"usd", cc:1395, hp:150, year:2022, type:"ice"});
+  document.getElementById("anchorPrice").innerHTML = money(t.price) + " ₽<small>до выдачи в вашем городе</small>";
+  document.getElementById("anchorBrk").innerHTML =
+    '<div><span>Авто в Китае</span><b>'+money(t.auto)+' ₽</b></div>'+
+    '<div><span>Пошлина и утильсбор</span><b>'+money(t.duty+t.util)+' ₽</b></div>'+
+    '<div><span>Доставка, брокер, работа</span><b>'+money(t.del+t.brok+t.sbor+t.com)+' ₽</b></div>';
+  document.getElementById("exAuto").textContent = money(t.auto)+" ₽";
+  document.getElementById("exDel").textContent  = money(t.del)+" ₽";
+  document.getElementById("exDuty").textContent = money(t.duty)+" ₽";
+  document.getElementById("exUtil").textContent = money(t.util)+" ₽";
+  document.getElementById("exBrok").textContent = money(t.brok + t.sbor + t.com)+" ₽";
+  document.getElementById("exTot").textContent  = money(t.price)+" ₽";
+}
+
+/* ================= калькулятор ================= */
+var COL = {auto:"#ff4d1c", del:"#ff8a65", duty:"#8b7bff", util:"#33d6a6", other:"#7d858f"};
+function readCalc(){
+  var cur = document.getElementById("cCur").value;
+  var raw = parseFloat(String(document.getElementById("cIn").value).replace(/\s/g,"").replace(",",".")) || 0;
+  return {
+    raw: raw,
+    cur: cur,
+    usd: cur === "cny" ? raw / USDCNY : raw,
+    cc: parseFloat(document.getElementById("cCc").value) || 0,
+    hp: parseFloat(document.getElementById("cHp").value) || 0,
+    year: parseFloat(document.getElementById("cYear").value) || 0,
+    type: document.getElementById("cType").value,
+    kw: parseFloat(String(document.getElementById("cKw").value).replace(",",".")) || 0
+  };
+}
+function renderCalc(){
+  var o = readCalc(), t = total(o);
+  document.getElementById("rPrice").innerHTML = money(t.price) + ' <span>₽</span>';
+  document.getElementById("rPer").textContent = t.age ? ("до выдачи · авто " + t.age + " г.") : "до выдачи в вашем городе";
+
+  var parts = [
+    ["Авто", t.auto, COL.auto],
+    ["Доставка", t.del, COL.del]
+  ];
+  if(t.elec){
+    parts.push(["Пошлина 15 %", t.duty, COL.duty]);
+    if(t.excise > 0) parts.push(["Акциз", t.excise, "#c9a227"]);
+    parts.push(["НДС 22 %", t.vat, "#5aa9e6"]);
+    parts.push(["Утильсбор", t.util, COL.util]);
+  } else {
+    parts.push(["Пошлина", t.duty, COL.duty]);
+    parts.push(["Утильсбор", t.util, COL.util]);
+  }
+  parts.push(["Сбор, брокер, работа", t.sbor + t.brok + t.com, COL.other]);
+  var sum = parts.reduce(function(s,p){ return s+p[1]; }, 0);
+  document.getElementById("rBar").innerHTML = parts.map(function(p){
+    return '<i style="width:'+(p[1]/sum*100).toFixed(1)+'%;background:'+p[2]+'"></i>';
+  }).join("");
+  document.getElementById("rBrk").innerHTML = parts.map(function(p){
+    return '<div><span><i class="dot" style="background:'+p[2]+'"></i>'+p[0]+'</span><b>'+money(p[1])+' ₽</b></div>';
+  }).join("");
+
+  var w = document.getElementById("rWarn"), msg = "";
+  if(!o.hp || (!o.cc && !t.elec)) msg = "Укажите объём и мощность — от них зависят пошлина и утильсбор.";
+  else if(t.elec && t.kwEst) msg = "30-минутную мощность не указали — взял оценку от пиковой (" + Math.round(t.kw) + " кВт). Точная цифра из ЭПТС может дать другой утильсбор и акциз: уточню по документам машины.";
+  else if(t.elec && t.kw > 58.84) msg = "У этой машины 30-мин мощность выше 80 л.с. — утильсбор без льготы по тарифу 2026, плюс акциз и НДС. Точную цифру беру из ЭПТС.";
+  else if(t.elec) msg = "Электро в пределах льготы по утильсбору: платим 3 400 или 5 200 ₽ вместо сотен тысяч.";
+  else if(o.cc > 3000 || o.hp > 160) msg = "Мощность выше 160 л.с. или объём больше 3 л — льготы нет, утильсбор по тарифу 2026 без льготы.";
+  else if(o.type === "hev") msg = "У гибрида в мощности указываем сумму ДВС и электромотора — от неё зависит льгота 160 л.с.";
+  w.textContent = msg; w.className = "warn" + (msg ? " on" : "");
+}
+document.querySelectorAll("#cIn,#cCc,#cHp,#cYear,#cCur,#cType,#cKw").forEach(function(el){
+  el.addEventListener("input", renderCalc);
+  el.addEventListener("change", renderCalc);
+});
+document.getElementById("cType").addEventListener("change", function(){
+  var el = isElec(this.value);
+  document.getElementById("kwWrap").style.display = el ? "block" : "none";
+  if(!el) document.getElementById("cKw").value = "";
+  renderCalc();
+});
+document.querySelectorAll(".presets button").forEach(function(b){
+  b.addEventListener("click", function(){
+    var v = +b.getAttribute("data-p");
+    var cur = b.getAttribute("data-cur") || "usd";
+    document.getElementById("cIn").value = v;
+    document.getElementById("cCur").value = cur;
+    document.getElementById("cCc").value = cur === "cny" ? 1497 : 1395;
+    document.getElementById("cHp").value = 150;
+    document.getElementById("cType").value = "ice";
+    document.getElementById("cKw").value = "";
+    document.getElementById("kwWrap").style.display = "none";
+    renderCalc();
+    document.getElementById("calc").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+
+/* ================= курсы ЦБ ================= */
+function loadRates(){
+  var hint = document.getElementById("rateHint");
+  fetch("https://www.cbr-xml-daily.ru/daily_json.js", {cache:"no-store"})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var v = j.Valute;
+      R.usd = v.USD.Value/v.USD.Nominal;
+      R.eur = v.EUR.Value/v.EUR.Nominal;
+      R.cny = v.CNY.Value/v.CNY.Nominal;
+      var d = new Date(j.Date);
+      hint.textContent = "курс ЦБ на " + d.getDate() + "." + (d.getMonth()+1) + "." + d.getFullYear() +
+        ": " + R.usd.toFixed(2) + " ₽/$ · " + R.eur.toFixed(2) + " ₽/€ · " + R.cny.toFixed(2) + " ₽/¥";
+      renderAnchor(); renderCalc();
+    })
+    .catch(function(){
+      hint.textContent = "курс ЦБ на сегодня: " + R.usd.toFixed(2) + " ₽/$ · " + R.eur.toFixed(2) + " ₽/€";
+    });
+}
+
+/* ================= мелочи интерфейса ================= */
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+var hd = document.getElementById("hd");
+var onScroll = function(){ hd.classList.toggle("on", window.scrollY > 30); };
+onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+
+document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
+
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener("click", function(e){
+    var id = a.getAttribute("href"); if(id.length < 2) return;
+    var target = document.querySelector(id);
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:"smooth",block:"start"}); }
+  });
+});
+
+renderAnchor();
+renderCalc();
+loadRates();
+</script>
+<script>
+/* ================= редактор сайта ================= */
+(function () {
+  var TXT = 'h1,h2,h3,h4,p,.mono,.lead,.sub,.kicker,.pill,.car-name,.car-meta,.meta,.ex-row span,.lbl,.vcap b,.vcap span,.dcard .dmeta,.dbadge,.cl div,.geo-i,.geo-note,footer span,.big small,.inc b,.inc p,.step h4,.step p';
+  var CARDS = '.car,.dcard,.vcard';
+  var editing = false, bar = null;
+
+  function each(sel, root, fn) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+
+  function addTextTools() {
+    each(TXT, document, function (n) {
+      if (n.closest('.ed-bar')) return;
+      n.setAttribute('contenteditable', 'true');
+      n.setAttribute('spellcheck', 'false');
+    });
+  }
+
+  function decorateCard(card) {
+    if (card.querySelector('.ed-x')) return;
+    var x = el('button', 'ed-x', '×');
+    x.type = 'button';
+    x.title = 'Удалить';
+    x.setAttribute('data-ed', '1');
+    x.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (confirm('Удалить эту карточку?')) card.remove();
+    });
+    card.appendChild(x);
+
+    var img = card.querySelector('img');
+    if (img) {
+      var b = el('button', 'ed-img', 'фото');
+      b.type = 'button';
+      b.setAttribute('data-ed', '1');
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); pickImage(img); });
+      card.appendChild(b);
+    }
+  }
+
+  function pickImage(img) {
+    var url = prompt('Ссылка на фото (URL). Пусто — выбрать файл с компьютера.', '');
+    if (url === null) return;
+    if (url.trim()) { img.src = url.trim(); return; }
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      if (f.size > 3 * 1024 * 1024) { alert('Файл больше 3 МБ — уменьшите или вставьте ссылку.'); return; }
+      var r = new FileReader();
+      r.onload = function () { img.src = r.result; };
+      r.readAsDataURL(f);
+    });
+    inp.click();
+  }
+
+  function playCard(card) {
+    var url = card.getAttribute('data-video') || '';
+    if (!url) return;
+    var wrap = card.querySelector('.vwrap, .dwrap');
+    if (!wrap || wrap.querySelector('iframe')) return;
+    var f = el('iframe');
+    f.src = url;
+    f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
+    f.setAttribute('allowfullscreen', '');
+    f.className = 'vframe';
+    wrap.appendChild(f);
+  }
+
+  function askVideo(card) {
+    var cur = card.getAttribute('data-video') || '';
+    var url = prompt('Ссылка на видео (VK Видео, Rutube, YouTube — ссылка на ролик).\nПусто — убрать видео.', cur);
+    if (url === null) return;
+    url = url.trim();
+    card.setAttribute('data-video', url);
+    var wrap = card.querySelector('.vwrap, .dwrap');
+    var old = wrap.querySelector('iframe');
+    if (old) old.remove();
+    card.classList.toggle('empty', !url);
+    if (url) {
+      var btn = card.querySelector('.vplay, .dbtn');
+      if (btn) btn.style.display = '';
+    }
+  }
+
+  function addBtn(label, fn) {
+    var b = el('button', '', label);
+    b.type = 'button';
+    b.addEventListener('click', fn);
+    return b;
+  }
+
+  function buildBar() {
+    bar = el('div', 'ed-bar');
+    bar.setAttribute('data-ed', '1');
+    bar.appendChild(el('span', 'ed-t', 'Режим редактирования: текст — просто печатайте, фото и видео — по кнопкам на карточках'));
+    bar.appendChild(addBtn('＋ Машина в работе', function () {
+      var grid = document.querySelector('.cars');
+      var last = grid && grid.querySelector('.car');
+      if (!last) return;
+      var c = last.cloneNode(true);
+      c.querySelector('h3').textContent = 'Марка модель';
+      c.querySelector('.meta').textContent = 'год · двигатель · пробег';
+      grid.appendChild(c);
+      addTextTools(); decorateCard(c);
+      c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    bar.appendChild(addBtn('＋ Привезённая', function () {
+      var grid = document.querySelector('.dgrid');
+      var last = grid && grid.querySelector('.dcard');
+      if (!last) return;
+      var c = last.cloneNode(true);
+      c.querySelector('h3').textContent = 'Марка модель';
+      c.querySelector('.dmeta').textContent = 'двигатель · пробег · город';
+      grid.appendChild(c);
+      addTextTools(); decorateCard(c);
+      c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    var dl = addBtn('Скачать HTML', exportHtml);
+    dl.classList.add('pri');
+    bar.appendChild(dl);
+    bar.appendChild(addBtn('Готово', exit));
+    document.body.appendChild(bar);
+  }
+
+  function enter() {
+    if (editing) return;
+    editing = true;
+    document.body.classList.add('editing');
+    document.title = '[редактор] ' + document.title.replace(/^\[редактор\] /, '');
+    addTextTools();
+    each(CARDS, document, function (c) {
+      decorateCard(c);
+      c.addEventListener('click', function (e) {
+        var btn = e.target.closest('.vplay, .dbtn');
+        if (btn) { e.preventDefault(); askVideo(c); }
+      });
+    });
+    each('.hero-bg img, .anchor img, .car .ph img, .dcard .dwrap img', document, function (img) {
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', function (e) { e.preventDefault(); pickImage(img); });
+    });
+    buildBar();
+  }
+
+  function exit() {
+    editing = false;
+    document.body.classList.remove('editing');
+    document.title = document.title.replace(/^\[редактор\] /, '');
+    each('[contenteditable]', document, function (n) { n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck'); });
+    each('[data-ed]', document, function (n) { n.remove(); });
+    each('.vframe', document, function (n) { n.remove(); });
+    bar = null;
+  }
+
+  function exportHtml() {
+    var clone = document.documentElement.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll('[data-ed]'), function (n) { n.remove(); });
+    Array.prototype.forEach.call(clone.querySelectorAll('[contenteditable]'), function (n) {
+      n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck');
+    });
+    Array.prototype.forEach.call(clone.querySelectorAll('.vframe'), function (n) { n.remove(); });
+    var body = clone.querySelector('body');
+    body.classList.remove('editing');
+    var head = clone.querySelector('title');
+    if (head) head.textContent = head.textContent.replace(/^\[редактор\] /, '');
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (document.body.classList.contains('editing')) return;
+    var btn = e.target.closest('.vplay, .dbtn');
+    if (btn) {
+      var card = btn.closest('.vcard, .dcard');
+      if (card && card.getAttribute('data-video')) { e.preventDefault(); playCard(card); }
+    }
+  });
+
+  if (location.search.indexOf('edit') >= 0) enter();
+
+  var clicks = 0;
+  var logo = document.querySelector('.logo');
+  if (logo) logo.addEventListener('click', function (e) {
+    clicks++;
+    if (clicks === 3) { e.preventDefault(); clicks = 0; enter(); }
+    setTimeout(function () { clicks = 0; }, 1200);
+  });
+})();
+</script>
+
+</body>
+</html>
