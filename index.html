@@ -886,7 +886,8 @@ loadRates();
   function askToken(done) {
     var m = mk('div', 'ed-modal ed-ui');
     m.innerHTML = '<div class="ed-box"><b>Ключ публикации</b>' +
-      '<p>Этот ключ даёт редактору право записать правки на сайт. Вставляется один раз и запоминается в этом браузере.<br>' +
+      '<p>С этого адреса ключ нужно вставить один раз — он запомнится в браузере.<br>' +
+      '<b>Проще:</b> откройте локальную копию <b>Desktop → ProAutoChina v2 → Сайт → index.html</b> — в ней ключ уже внутри, «Опубликовать» сработает сразу.<br>' +
       'Ключ лежит в файле «ЧИТАЙ - что где лежит.txt» — строка после «ghp_».</p>' +
       '<input id="edTokIn" type="text" autocomplete="off" placeholder="ghp_…" style="font-size:14px;letter-spacing:1px">' +
       '<div class="ed-err" id="edTokErr"></div>' +
