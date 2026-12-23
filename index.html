@@ -118,6 +118,21 @@ body.editing .car::after,body.editing .dcard::after,body.editing .vcard::after{c
 body.editing{padding-bottom:76px}
 .ed-fab{position:fixed;left:16px;bottom:16px;z-index:150;width:44px;height:44px;border-radius:50%;border:1px solid #333941;background:rgba(20,23,27,.9);color:#c8ccd2;font-size:17px;cursor:pointer;display:none;place-items:center;backdrop-filter:blur(8px)}
 
+/* ---------- редактор: окно пароля, панель, статус ---------- */
+.ed-modal{position:fixed;inset:0;z-index:500;background:rgba(5,6,8,.8);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}
+.ed-box{width:100%;max-width:360px;background:#14171b;border:1px solid #2a2f36;border-radius:18px;padding:22px;box-shadow:0 30px 80px -30px #000;color:#e9ecef}
+.ed-box b{font-size:16px}
+.ed-box p{margin:8px 0 12px;font-size:13px;color:#98a0aa;line-height:1.45}
+.ed-box input{width:100%;height:46px;border-radius:12px;border:1px solid #333941;background:#0f1216;color:#fff;font-size:20px;letter-spacing:4px;text-align:center;padding:0 12px}
+.ed-box .ed-err{min-height:18px;font-size:12.5px;color:#ff6b57;margin-top:8px}
+.ed-box .ed-row{display:flex;gap:8px;margin-top:4px}
+.ed-box .ed-row button{flex:1;height:42px;border-radius:12px;border:1px solid #333941;background:#181c21;color:#e9ecef;font-weight:600;cursor:pointer}
+.ed-box .ed-row button.ed-pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.ed-bar .ed-tok{height:40px;width:230px;border-radius:11px;border:1px solid #333941;background:#0f1216;color:#e9ecef;font-size:12.5px;padding:0 10px;font-family:ui-monospace,Menlo,monospace}
+.ed-bar .ed-st{flex-basis:100%;font-size:12.5px;color:#8ee6b8}
+.ed-bar .ed-st.bad{color:#ff9b8a}
+.ed-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:600;background:#14171b;border:1px solid #333941;color:#e9ecef;padding:10px 16px;border-radius:12px;font-size:13.5px;box-shadow:0 16px 40px -18px #000}
+
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0}
@@ -821,200 +836,352 @@ renderCalc();
 loadRates();
 </script>
 <script>
-/* ================= редактор сайта ================= */
+/* ================= редактор сайта: пароль + сохранение на proautochina.ru ================= */
 (function () {
-  var TXT = 'h1,h2,h3,h4,p,.mono,.lead,.sub,.kicker,.pill,.car-name,.car-meta,.meta,.ex-row span,.lbl,.vcap b,.vcap span,.dcard .dmeta,.dbadge,.cl div,.geo-i,.geo-note,footer span,.big small,.inc b,.inc p,.step h4,.step p';
-  var CARDS = '.car,.dcard,.vcard';
-  var editing = false, bar = null;
+  var OWNER = 'vityusha10-svg', REPO = 'proautochina', BRANCH = 'main', PATH = 'index.html';
+  var PW_KEY = 'pacSitePw', PW_DEF = '699827', TOK_KEY = 'pacSiteToken', DRAFT_KEY = 'pacSiteDraft';
+  var editing = false, bar = null, statusEl = null, tokEl = null, saveTimer = null, busy = false;
 
-  function each(sel, root, fn) { Array.prototype.forEach.call((root || document).querySelectorAll(sel), fn); }
-  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function mk(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
 
-  function addTextTools() {
-    each(TXT, document, function (n) {
-      if (n.closest('.ed-bar')) return;
-      n.setAttribute('contenteditable', 'true');
-      n.setAttribute('spellcheck', 'false');
-    });
+  /* ---------- служебные сообщения ---------- */
+  function toast(txt) {
+    var t = mk('div', 'ed-toast ed-ui', txt);
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 3600);
+  }
+  function setStatus(txt, bad) {
+    if (!statusEl) { toast(txt); return; }
+    statusEl.textContent = txt;
+    statusEl.className = 'ed-st' + (bad ? ' bad' : '');
   }
 
-  function decorateCard(card) {
-    if (card.querySelector('.ed-x')) return;
-    var x = el('button', 'ed-x', '×');
-    x.type = 'button';
-    x.title = 'Удалить';
-    x.setAttribute('data-ed', '1');
-    x.addEventListener('click', function (e) {
-      e.preventDefault(); e.stopPropagation();
-      if (confirm('Удалить эту карточку?')) card.remove();
-    });
-    card.appendChild(x);
+  /* ---------- пароль ---------- */
+  function curPw() { try { return localStorage.getItem(PW_KEY) || PW_DEF; } catch (e) { return PW_DEF; } }
+  function askPassword(done) {
+    var m = mk('div', 'ed-modal ed-ui');
+    m.innerHTML = '<div class="ed-box"><b>Редактирование сайта</b>' +
+      '<p>Введите пароль — после него можно править тексты, фото, машины и цены.</p>' +
+      '<input id="edPw" type="password" inputmode="numeric" autocomplete="off" placeholder="пароль">' +
+      '<div class="ed-err" id="edErr"></div>' +
+      '<div class="ed-row"><button class="ed-pri" id="edOk">Войти</button><button id="edNo">Отмена</button></div></div>';
+    document.body.appendChild(m);
+    var inp = m.querySelector('#edPw'), err = m.querySelector('#edErr');
+    setTimeout(function () { inp.focus(); }, 60);
+    function go() {
+      if (inp.value === curPw()) {
+        try { sessionStorage.setItem('pacSiteUnlocked', '1'); } catch (e) {}
+        m.remove(); done();
+      } else {
+        err.textContent = 'Неверный пароль';
+        inp.value = ''; inp.focus();
+      }
+    }
+    m.querySelector('#edOk').onclick = go;
+    m.querySelector('#edNo').onclick = function () { m.remove(); };
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    m.addEventListener('click', function (e) { if (e.target === m) m.remove(); });
+  }
 
-    var img = card.querySelector('img');
-    if (img) {
-      var b = el('button', 'ed-img', 'фото');
-      b.type = 'button';
-      b.setAttribute('data-ed', '1');
-      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); pickImage(img); });
-      card.appendChild(b);
+  /* ---------- что можно править ---------- */
+  var NOEDIT = /^(script|style|link|meta|noscript|input|textarea|select|option|button|svg|canvas|iframe|img|video|audio|source|br|hr|template|title)$/;
+  var INLINE_OK = /^(b|strong|i|em|u|s|span|small|sup|sub|br|svg|path|use|g|circle|rect|line)$/;
+  function ownText(n) {
+    for (var i = 0; i < n.childNodes.length; i++) {
+      var t = n.childNodes[i];
+      if (t.nodeType === 3 && t.nodeValue.replace(/\s+/g, '')) return true;
+    }
+    return false;
+  }
+  function markText() {
+    var all = $$('body *');
+    for (var i = 0; i < all.length; i++) {
+      var n = all[i];
+      if (n.closest('.ed-ui')) continue;
+      if (n.isContentEditable) continue;
+      if (NOEDIT.test(n.tagName.toLowerCase())) continue;
+      if (!ownText(n)) continue;
+      var ok = true;
+      for (var c = 0; c < n.children.length; c++) {
+        if (!INLINE_OK.test(n.children[c].tagName.toLowerCase())) { ok = false; break; }
+      }
+      if (!ok) continue;
+      n.setAttribute('contenteditable', 'true');
+      n.setAttribute('spellcheck', 'false');
+      n.addEventListener('input', scheduleSave);
     }
   }
 
+  /* ---------- фото ---------- */
   function pickImage(img) {
-    var url = prompt('Ссылка на фото (URL). Пусто — выбрать файл с компьютера.', '');
+    var url = prompt('Ссылка на фото (URL).\nОставьте пусто — выберу файл с компьютера.\nОтмена — не менять.', '');
     if (url === null) return;
-    if (url.trim()) { img.src = url.trim(); return; }
-    var inp = document.createElement('input');
-    inp.type = 'file';
-    inp.accept = 'image/*';
+    if (url.trim()) { img.src = url.trim(); img.removeAttribute('data-new'); scheduleSave(); return; }
+    var inp = mk('input'); inp.type = 'file'; inp.accept = 'image/*';
     inp.addEventListener('change', function () {
       var f = inp.files && inp.files[0];
       if (!f) return;
-      if (f.size > 3 * 1024 * 1024) { alert('Файл больше 3 МБ — уменьшите или вставьте ссылку.'); return; }
+      if (f.size > 6 * 1024 * 1024) { alert('Файл больше 6 МБ — сожмите фото или вставьте ссылку.'); return; }
       var r = new FileReader();
-      r.onload = function () { img.src = r.result; };
+      r.onload = function () { img.src = r.result; img.setAttribute('data-new', '1'); scheduleSave(); };
       r.readAsDataURL(f);
     });
     inp.click();
   }
 
-  function playCard(card) {
-    var url = card.getAttribute('data-video') || '';
+  /* ---------- карточки ---------- */
+  function decorate(card) {
+    if (card.querySelector('.ed-x')) return;
+    var x = mk('button', 'ed-x ed-ui', '×');
+    x.type = 'button'; x.title = 'Удалить карточку';
+    x.onclick = function (e) { e.preventDefault(); e.stopPropagation(); if (confirm('Удалить эту карточку?')) { card.remove(); scheduleSave(); } };
+    card.appendChild(x);
+    if (card.querySelector('img')) {
+      var b = mk('button', 'ed-img ed-ui', 'фото');
+      b.type = 'button'; b.title = 'Заменить фото';
+      b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var im = card.querySelector('img'); if (im) pickImage(im); };
+      card.appendChild(b);
+    }
+  }
+  function cardOf(n) { return n.closest('.car, .dcard, .vcard'); }
+
+  /* ---------- клики в режиме правки ---------- */
+  document.addEventListener('click', function (e) {
+    if (!editing) return;
+    var t = e.target;
+    if (t.closest('.ed-ui')) return;
+
+    var img = t.closest('img');
+    if (img) { e.preventDefault(); e.stopPropagation(); pickImage(img); return; }
+
+    var a = t.closest('a');
+    if (a) {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault(); e.stopPropagation();
+        var v = prompt('Куда ведёт ссылка (URL, tel:+7…, mailto:…).\nПусто — убрать ссылку.', a.getAttribute('href') || '');
+        if (v === null) return;
+        if (v.trim()) a.setAttribute('href', v.trim()); else a.removeAttribute('href');
+        scheduleSave(); return;
+      }
+      e.preventDefault();
+    }
+  }, true);
+
+  /* ---------- сохранение ---------- */
+  function scheduleSave() {
+    if (!editing) return;
+    setStatus('Есть правки — нажмите «Опубликовать»', false);
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(DRAFT_KEY, snapshot()); } catch (e) {}
+    }, 900);
+  }
+  function snapshot() {
+    var clone = document.documentElement.cloneNode(true);
+    $$('.ed-ui', clone).forEach(function (n) { n.remove(); });
+    $$('[contenteditable]', clone).forEach(function (n) { n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck'); });
+    $$('.vframe', clone).forEach(function (n) { n.remove(); });
+    $$('[data-new]', clone).forEach(function (n) { n.removeAttribute('data-new'); });
+    var b = $('body', clone); if (b) b.classList.remove('editing');
+    var t = $('title', clone); if (t) t.textContent = t.textContent.replace(/^\[редактор\]\s*/, '');
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+  function download() {
+    var blob = new Blob([snapshot()], { type: 'text/html;charset=utf-8' });
+    var a = mk('a'); a.href = URL.createObjectURL(blob); a.download = 'index.html';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* ---------- GitHub ---------- */
+  function b64utf8(str) {
+    var bytes = new TextEncoder().encode(str), bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function api(method, path, body, tok) {
+    return fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/' + path, {
+      method: method,
+      headers: { 'Authorization': 'token ' + tok, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, code: r.status, j: j }; });
+    });
+  }
+  function uploadImage(src, tok) {
+    var m = /^data:image\/([a-z0-9.+-]+);base64,(.*)$/i.exec(src);
+    if (!m) return Promise.resolve(null);
+    var ext = m[1].toLowerCase().replace('jpeg', 'jpg').replace('svg+xml', 'svg');
+    var name = 'img/p' + Date.now() + '-' + Math.random().toString(36).slice(2, 6) + '.' + ext;
+    return api('PUT', 'contents/' + name, { message: 'Фото из редактора сайта', content: m[2], branch: BRANCH }, tok)
+      .then(function (r) { return r.ok ? name : null; });
+  }
+  function publish() {
+    if (busy) return;
+    var tok = (tokEl && tokEl.value.trim()) || '';
+    try { if (!tok) tok = localStorage.getItem(TOK_KEY) || ''; } catch (e) {}
+    if (!tok) { setStatus('Нужен ключ публикации: вставьте токен в поле «ключ публикации» и нажмите ещё раз', true); if (tokEl) tokEl.focus(); return; }
+    try { localStorage.setItem(TOK_KEY, tok); } catch (e) {}
+    busy = true;
+    setStatus('Публикую на proautochina.ru…');
+    var imgs = $$('img').filter(function (i) { return /^data:image\//i.test(i.getAttribute('src') || ''); });
+    var chain = Promise.resolve();
+    imgs.forEach(function (im) {
+      chain = chain.then(function () {
+        return uploadImage(im.getAttribute('src'), tok).then(function (p) {
+          if (p) im.setAttribute('src', p);
+        }).catch(function () {});
+      });
+    });
+    chain
+      .then(function () { return api('GET', 'contents/' + PATH + '?ref=' + BRANCH, null, tok); })
+      .then(function (g) {
+        var sha = g.j && g.j.sha;
+        if (!sha) throw new Error('в репозитории нет ' + PATH);
+        return api('PUT', 'contents/' + PATH, {
+          message: 'Правка сайта из редактора ' + new Date().toLocaleString('ru-RU'),
+          content: b64utf8(snapshot()), branch: BRANCH, sha: sha
+        }, tok);
+      })
+      .then(function (r) {
+        busy = false;
+        if (r.ok) {
+          setStatus('Опубликовано. Через 30–60 секунд обновится proautochina.ru — перезагрузите страницу.');
+          try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+          toast('Готово: правки ушли на сайт');
+        } else {
+          setStatus('Не получилось: ' + ((r.j && r.j.message) || ('код ' + r.code)) + '. Скачал файл — правки не потеряны.', true);
+          download();
+        }
+      })
+      .catch(function (e) {
+        busy = false;
+        setStatus('Ошибка сети: ' + e.message + '. Скачал файл — правки не потеряны.', true);
+        download();
+      });
+  }
+
+  /* ---------- панель ---------- */
+  function btn(label, fn, pri) {
+    var b = mk('button', pri ? 'pri' : '', label);
+    b.type = 'button';
+    b.onclick = fn;
+    return b;
+  }
+  function buildBar() {
+    bar = mk('div', 'ed-bar ed-ui');
+    bar.appendChild(mk('span', 'ed-t', 'Правка: текст — печатайте прямо на странице · фото — клик по картинке · ссылка — Ctrl+клик · карточки — кнопки «＋»'));
+    bar.appendChild(btn('＋ Машина в работе', function () {
+      var grid = $('.cars'), last = grid && grid.querySelector('.car');
+      if (!last) return;
+      var c = last.cloneNode(true);
+      var h = c.querySelector('h3'); if (h) h.textContent = 'Марка модель';
+      var m = c.querySelector('.meta'); if (m) m.textContent = 'год · двигатель · пробег';
+      grid.appendChild(c); markText(); decorate(c);
+      c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    bar.appendChild(btn('＋ Привезённая', function () {
+      var grid = $('.dgrid'), last = grid && grid.querySelector('.dcard');
+      if (!last) return;
+      var c = last.cloneNode(true);
+      var h = c.querySelector('h3'); if (h) h.textContent = 'Марка модель';
+      var m = c.querySelector('.dmeta'); if (m) m.textContent = 'двигатель · пробег · город';
+      var bd = c.querySelector('.dbadge'); if (bd) bd.textContent = 'в наличии';
+      grid.appendChild(c); markText(); decorate(c);
+      c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    bar.appendChild(btn('＋ Видео', function () {
+      var grid = $('.vgrid'), last = grid && grid.querySelector('.vcard');
+      if (!last) return;
+      var c = last.cloneNode(true);
+      var h = c.querySelector('h3'); if (h) h.textContent = 'Марка модель';
+      grid.appendChild(c); markText(); decorate(c);
+      c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }));
+    bar.appendChild(btn('Опубликовать', publish, true));
+    bar.appendChild(btn('Скачать HTML', download));
+    bar.appendChild(btn('Сменить пароль', function () {
+      var p = prompt('Новый пароль для входа в редактор (только цифры или буквы):', '');
+      if (p === null) return;
+      p = p.trim();
+      if (!p) { alert('Пустой пароль нельзя.'); return; }
+      try { localStorage.setItem(PW_KEY, p); toast('Пароль изменён'); } catch (e) { alert('Браузер не дал сохранить пароль.'); }
+    }));
+    bar.appendChild(btn('Готово', exit));
+
+    tokEl = mk('input', 'ed-tok');
+    tokEl.type = 'password';
+    tokEl.placeholder = 'ключ публикации (токен GitHub)';
+    try { tokEl.value = localStorage.getItem(TOK_KEY) || ''; } catch (e) {}
+    bar.appendChild(tokEl);
+
+    statusEl = mk('div', 'ed-st', 'Правьте и жмите «Опубликовать» — сайт обновится сам.');
+    bar.appendChild(statusEl);
+    document.body.appendChild(bar);
+  }
+
+  /* ---------- вход / выход ---------- */
+  function enter() {
+    if (editing) return;
+    editing = true;
+    document.body.classList.add('editing');
+    document.title = '[редактор] ' + document.title.replace(/^\[редактор\]\s*/, '');
+    markText();
+    $$('.car, .dcard, .vcard').forEach(decorate);
+    $$('.hero-bg img, .anchor img, .car .ph img, .dcard .dwrap img, .vcard .vwrap img').forEach(function (img) { img.style.cursor = 'pointer'; });
+    buildBar();
+    toast('Режим редактирования включён');
+  }
+  function exit() {
+    editing = false;
+    document.body.classList.remove('editing');
+    document.title = document.title.replace(/^\[редактор\]\s*/, '');
+    $$('[contenteditable]').forEach(function (n) { n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck'); });
+    $$('.ed-ui').forEach(function (n) { n.remove(); });
+    bar = null; statusEl = null; tokEl = null;
+  }
+
+  function tryEnter() {
+    try { if (sessionStorage.getItem('pacSiteUnlocked') === '1') { enter(); return; } } catch (e) {}
+    askPassword(enter);
+  }
+
+  /* тройной клик по логотипу или по картинке наверху — вход в редактор (после пароля) */
+  function triple(node) {
+    if (!node) return;
+    var n = 0, t = null;
+    node.addEventListener('click', function (e) {
+      n++;
+      clearTimeout(t);
+      t = setTimeout(function () { n = 0; }, 900);
+      if (n >= 3) { n = 0; clearTimeout(t); e.preventDefault(); if (!editing) tryEnter(); }
+    });
+  }
+  triple($('.logo'));
+  triple($('.hero-bg img'));
+  $$('.hero img').forEach(triple);
+
+  if (location.search.indexOf('edit') >= 0 && !editing) tryEnter();
+
+  /* видео в карточках — как раньше */
+  document.addEventListener('click', function (e) {
+    if (editing) return;
+    var b = e.target.closest('.vplay, .dbtn');
+    if (!b) return;
+    var card = b.closest('.vcard, .dcard');
+    var url = card && card.getAttribute('data-video');
     if (!url) return;
+    e.preventDefault();
     var wrap = card.querySelector('.vwrap, .dwrap');
     if (!wrap || wrap.querySelector('iframe')) return;
-    var f = el('iframe');
+    var f = mk('iframe');
     f.src = url;
     f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture');
     f.setAttribute('allowfullscreen', '');
     f.className = 'vframe';
     wrap.appendChild(f);
-  }
-
-  function askVideo(card) {
-    var cur = card.getAttribute('data-video') || '';
-    var url = prompt('Ссылка на видео (VK Видео, Rutube, YouTube — ссылка на ролик).\nПусто — убрать видео.', cur);
-    if (url === null) return;
-    url = url.trim();
-    card.setAttribute('data-video', url);
-    var wrap = card.querySelector('.vwrap, .dwrap');
-    var old = wrap.querySelector('iframe');
-    if (old) old.remove();
-    card.classList.toggle('empty', !url);
-    if (url) {
-      var btn = card.querySelector('.vplay, .dbtn');
-      if (btn) btn.style.display = '';
-    }
-  }
-
-  function addBtn(label, fn) {
-    var b = el('button', '', label);
-    b.type = 'button';
-    b.addEventListener('click', fn);
-    return b;
-  }
-
-  function buildBar() {
-    bar = el('div', 'ed-bar');
-    bar.setAttribute('data-ed', '1');
-    bar.appendChild(el('span', 'ed-t', 'Режим редактирования: текст — просто печатайте, фото и видео — по кнопкам на карточках'));
-    bar.appendChild(addBtn('＋ Машина в работе', function () {
-      var grid = document.querySelector('.cars');
-      var last = grid && grid.querySelector('.car');
-      if (!last) return;
-      var c = last.cloneNode(true);
-      c.querySelector('h3').textContent = 'Марка модель';
-      c.querySelector('.meta').textContent = 'год · двигатель · пробег';
-      grid.appendChild(c);
-      addTextTools(); decorateCard(c);
-      c.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }));
-    bar.appendChild(addBtn('＋ Привезённая', function () {
-      var grid = document.querySelector('.dgrid');
-      var last = grid && grid.querySelector('.dcard');
-      if (!last) return;
-      var c = last.cloneNode(true);
-      c.querySelector('h3').textContent = 'Марка модель';
-      c.querySelector('.dmeta').textContent = 'двигатель · пробег · город';
-      grid.appendChild(c);
-      addTextTools(); decorateCard(c);
-      c.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }));
-    var dl = addBtn('Скачать HTML', exportHtml);
-    dl.classList.add('pri');
-    bar.appendChild(dl);
-    bar.appendChild(addBtn('Готово', exit));
-    document.body.appendChild(bar);
-  }
-
-  function enter() {
-    if (editing) return;
-    editing = true;
-    document.body.classList.add('editing');
-    document.title = '[редактор] ' + document.title.replace(/^\[редактор\] /, '');
-    addTextTools();
-    each(CARDS, document, function (c) {
-      decorateCard(c);
-      c.addEventListener('click', function (e) {
-        var btn = e.target.closest('.vplay, .dbtn');
-        if (btn) { e.preventDefault(); askVideo(c); }
-      });
-    });
-    each('.hero-bg img, .anchor img, .car .ph img, .dcard .dwrap img', document, function (img) {
-      img.style.cursor = 'pointer';
-      img.addEventListener('click', function (e) { e.preventDefault(); pickImage(img); });
-    });
-    buildBar();
-  }
-
-  function exit() {
-    editing = false;
-    document.body.classList.remove('editing');
-    document.title = document.title.replace(/^\[редактор\] /, '');
-    each('[contenteditable]', document, function (n) { n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck'); });
-    each('[data-ed]', document, function (n) { n.remove(); });
-    each('.vframe', document, function (n) { n.remove(); });
-    bar = null;
-  }
-
-  function exportHtml() {
-    var clone = document.documentElement.cloneNode(true);
-    Array.prototype.forEach.call(clone.querySelectorAll('[data-ed]'), function (n) { n.remove(); });
-    Array.prototype.forEach.call(clone.querySelectorAll('[contenteditable]'), function (n) {
-      n.removeAttribute('contenteditable'); n.removeAttribute('spellcheck');
-    });
-    Array.prototype.forEach.call(clone.querySelectorAll('.vframe'), function (n) { n.remove(); });
-    var body = clone.querySelector('body');
-    body.classList.remove('editing');
-    var head = clone.querySelector('title');
-    if (head) head.textContent = head.textContent.replace(/^\[редактор\] /, '');
-    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
-    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'index.html';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  }
-
-  document.addEventListener('click', function (e) {
-    if (document.body.classList.contains('editing')) return;
-    var btn = e.target.closest('.vplay, .dbtn');
-    if (btn) {
-      var card = btn.closest('.vcard, .dcard');
-      if (card && card.getAttribute('data-video')) { e.preventDefault(); playCard(card); }
-    }
-  });
-
-  if (location.search.indexOf('edit') >= 0) enter();
-
-  var clicks = 0;
-  var logo = document.querySelector('.logo');
-  if (logo) logo.addEventListener('click', function (e) {
-    clicks++;
-    if (clicks === 3) { e.preventDefault(); clicks = 0; enter(); }
-    setTimeout(function () { clicks = 0; }, 1200);
   });
 })();
 </script>
