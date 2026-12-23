@@ -1017,6 +1017,7 @@ loadRates();
         var wrap = card.querySelector('.vwrap, .dwrap');
         if (wrap) $$('iframe, video.vframe', wrap).forEach(function (n) { n.remove(); });
         var b = card.querySelector('.vplay, .dbtn'); if (b) b.style.display = '';
+        var eb = card.querySelector('.ed-vid'); if (eb) eb.textContent = 'видео';
         scheduleSave(); toast('Видео убрано из карточки'); return;
       }
       if (res.file) applyVideo(card, res.file);
@@ -1038,6 +1039,7 @@ loadRates();
       if (btn) btn.style.display = 'none';
     }
     scheduleSave();
+    var eb = card.querySelector('.ed-vid'); if (eb) eb.textContent = 'видео ✓';
     toast('Видео прикреплено — уйдёт на сайт при публикации');
   }
 
