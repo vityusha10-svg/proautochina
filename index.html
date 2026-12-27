@@ -766,8 +766,8 @@ function renderCalc(){
   var miss = [];
   if (!o.raw) miss.push("цена лота");
   if (!o.year) miss.push("год выпуска");
-  if (!o.hp) miss.push("мощность в л.с.");
-  if (!t.elec && !o.cc) miss.push("объём в см³");
+  if (!o.hp) miss.push("мощность (л.с.)");
+  if (!t.elec && !o.cc) miss.push("объём (см³)");
   var w = document.getElementById("rWarn");
   if (miss.length) {
     document.getElementById("rPrice").innerHTML = '— <span>₽</span>';
