@@ -761,6 +761,24 @@ function ageBand(age){
 }
 function renderCalc(){
   var o = readCalc(), t = total(o);
+
+  /* не хватает данных — не показываем «красивую» цифру, которая на самом деле мусор */
+  var miss = [];
+  if (!o.raw) miss.push("цена лота");
+  if (!o.year) miss.push("год выпуска");
+  if (!o.hp) miss.push("мощность в л.с.");
+  if (!t.elec && !o.cc) miss.push("объём в см³");
+  var w = document.getElementById("rWarn");
+  if (miss.length) {
+    document.getElementById("rPrice").innerHTML = '— <span>₽</span>';
+    document.getElementById("rPer").textContent = "не хватает данных для расчёта";
+    document.getElementById("rBar").innerHTML = "";
+    document.getElementById("rBrk").innerHTML = "";
+    w.textContent = "Напишите: " + miss.join(", ") + ". Без этого пошлина и утильсбор получаются неверными. Вставлять текст объявления можно как есть.";
+    w.className = "warn on";
+    return;
+  }
+
   document.getElementById("rPrice").innerHTML = money(t.price) + ' <span>₽</span>';
   document.getElementById("rPer").textContent = t.age ? ("до выдачи · авто " + t.age + " г. · " + ageBand(t.age)) : "до выдачи в вашем городе";
 
@@ -786,9 +804,8 @@ function renderCalc(){
     return '<div><span><i class="dot" style="background:'+p[2]+'"></i>'+p[0]+'</span><b>'+money(p[1])+' ₽</b></div>';
   }).join("");
 
-  var w = document.getElementById("rWarn"), msg = "";
-  if(!o.hp || (!o.cc && !t.elec)) msg = "Напишите цифрами объём (см³) и мощность (л.с.) — по ним считаются пошлина и утильсбор. Вставлять текст объявления можно как есть.";
-  else if(t.elec && t.kwEst) msg = "30-минутную мощность не указали — взял оценку от пиковой (" + Math.round(t.kw) + " кВт). Точная цифра из ЭПТС может дать другой утильсбор и акциз: уточню по документам машины.";
+  var msg = "";
+  if(t.elec && t.kwEst) msg = "30-минутную мощность не указали — взял оценку от пиковой (" + Math.round(t.kw) + " кВт). Точная цифра из ЭПТС может дать другой утильсбор и акциз: уточню по документам машины.";
   else if(t.elec && t.kw > 58.84) msg = "У этой машины 30-мин мощность выше 80 л.с. — утильсбор без льготы по тарифу 2026, плюс акциз и НДС. Точную цифру беру из ЭПТС.";
   else if(t.elec) msg = "Электро в пределах льготы по утильсбору: платим 3 400 или 5 200 ₽ вместо сотен тысяч.";
   else if(o.cc > 3000 || o.hp > 160) msg = "Мощность выше 160 л.с. или объём больше 3 л — льготы нет, утильсбор по тарифу 2026 без льготы.";
