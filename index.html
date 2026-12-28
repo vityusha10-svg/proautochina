@@ -856,7 +856,7 @@ function loadCatalog(){
         other.forEach(function(b){ pkOpt(g2, b[0], b[0]); });
         sel.appendChild(g2);
       }
-      pkHint("В базе " + cn.length + " марок из Китая и ещё " + other.length + ", всего " + models + " моделей и " + trims + " комплектаций. Выберите марку.");
+      pkHint("В базе " + cn.length + " марок из Китая и ещё " + other.length + ", всего " + models + " моделей и " + trims + " комплектаций. Выберите марку. Если нужной модели нет — впишите объём и мощность руками, база пополняется.");
     })
     .catch(function(){
       var b = pkEl("pkBrand");
