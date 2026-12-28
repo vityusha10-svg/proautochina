@@ -827,14 +827,10 @@ function renderCalc(){
 var CATALOG = null, PKV = [];
 function pkEl(id){ return document.getElementById(id); }
 function pkHint(t){ var h = pkEl("pkHint"); if (h) h.textContent = t; }
-function fmtCc(cc){ return cc ? String(cc).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " см³" : "электро"; }
-function guessType(name){
-  var n = String(name || "").toLowerCase();
-  if (/erev|range.?extender|генератор|增程/.test(n)) return "erev";
-  if (/dmi|dm-i|dm i|phev|hev|hybrid|гибрид|plug.?in/.test(n)) return "hev";
-  if (/(^|[^a-z])ev([^a-z]|$)/.test(n)) return "bev";
-  return "";
-}
+function fmtCc(cc){ return cc ? String(cc).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " см³" : ""; }
+var TYPE_LABEL = ["ДВС", "гибрид", "генератор", "электро"];
+var TYPE_CALC = ["ice", "hev", "erev", "bev"];
+function typeLabel(t){ return TYPE_LABEL[t] || "ДВС"; }
 function pkOpt(sel, val, text){ var o = document.createElement("option"); o.value = val; o.textContent = text; sel.appendChild(o); return o; }
 function loadCatalog(){
   function get(u){ return fetch(u, {cache:"force-cache"}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }); }
@@ -889,8 +885,11 @@ function fillTrims(brand, model){
   m[1].forEach(function(t){
     t[1].forEach(function(v){
       PKV.push({brand: brand, model: model, trim: t[0], v: v});
-      var lab = (t[0] && !/^стандарт$/i.test(t[0]) ? t[0] + " · " : "") + fmtCc(v[3]) + " · " + v[4] + " л.с. · " + v[1] + (v[2] ? "–" + v[2] : "");
-      pkOpt(ts, String(PKV.length - 1), lab);
+      var bits = [typeLabel(v[5])];
+      if (v[3]) bits.push(fmtCc(v[3]));
+      bits.push(v[4] + " л.с.");
+      bits.push(v[1] + (v[2] ? "–" + v[2] : ""));
+      pkOpt(ts, String(PKV.length - 1), bits.join(" · "));
     });
   });
   ts.disabled = false;
@@ -899,20 +898,20 @@ function fillTrims(brand, model){
 function applyPick(i){
   var p = PKV[i]; if (!p) return;
   var v = p.v;
+  var t = TYPE_CALC[v[5]] || "ice";
   pkEl("cCc").value = v[3] ? String(v[3]) : "";
   pkEl("cHp").value = v[4] ? String(v[4]) : "";
   pkEl("cYear").value = String(v[2] || v[1]);
-  var t = v[3] ? (guessType(p.brand + " " + p.model + " " + p.trim) || "ice") : "bev";
   pkEl("cType").value = t;
   pkEl("kwWrap").style.display = isElec(t) ? "block" : "none";
   pkEl("cKw").value = "";
   renderCalc();
-  var title = (p.trim && p.trim !== "Стандарт") ? " · " + p.trim : "";
+  var head = p.brand + " " + p.model + " · " + typeLabel(v[5]) + (v[3] ? " · " + fmtCc(v[3]) : "") + " · " + v[4] + " л.с.";
   var tail = "";
-  if (t === "bev") tail = " Электро: 30-мин мощность возьмите из ЭПТС, без неё считаю по пиковой.";
-  else if (t === "hev") tail = " Гибрид: в мощности нужна сумма ДВС и электромотора — в базе только ДВС.";
-  else if (t === "erev") tail = " Гибрид с генератором: 30-мин мощность — из ЭПТС.";
-  pkHint(p.brand + " " + p.model + title + " · " + fmtCc(v[3]) + " · " + v[4] + " л.с. — подставил. Год поставил " + (v[2] || v[1]) + " (по базе) — поправьте, если лот другого года. Проверьте тип." + tail);
+  if (t === "bev") tail = " 30-минутную мощность возьмите из ЭПТС — без неё считаю по пиковой.";
+  else if (t === "hev") tail = " Мощность суммарная (ДВС + электромотор), как в характеристиках drom.";
+  else if (t === "erev") tail = " Мощность суммарная; 30-минутную — из ЭПТС.";
+  pkHint(head + " — подставил. Год поставил " + (v[2] || v[1]) + " (по базе), поправьте под свой лот." + tail);
 }
 pkEl("pkBrand").addEventListener("change", function(){ fillModels(this.value); });
 pkEl("pkModel").addEventListener("change", function(){ fillTrims(pkEl("pkBrand").value, this.value); });
