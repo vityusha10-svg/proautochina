@@ -210,6 +210,8 @@ h2{font-size:clamp(27px,3.5vw,44px);line-height:1.08;letter-spacing:-.03em;margi
 .f{margin-bottom:16px}
 .f label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:7px;letter-spacing:.02em}
 .f2row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pk3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:940px){.pk3{grid-template-columns:1fr 1fr}.pk3 #pkBrand{grid-column:1 / -1}}
 input,select{
   width:100%;height:50px;background:#0b0d10;border:1px solid #262b32;border-radius:13px;
   padding:0 14px;font-size:16px;outline:none;transition:.18s;font-variant-numeric:tabular-nums;
@@ -460,6 +462,15 @@ footer{padding:34px 0 44px;color:#6f777f;font-size:13px;display:flex;justify-con
 
     <div class="calcwrap">
       <div class="calc rv">
+        <div class="f">
+          <label>Модель из каталога — подставит объём и мощность сама</label>
+          <div class="pk3">
+            <select id="pkBrand"><option value="">Марка</option></select>
+            <select id="pkModel" disabled><option value="">Модель</option></select>
+            <select id="pkTrim" disabled><option value="">Комплектация</option></select>
+          </div>
+          <div class="hint" id="pkHint">Каталог грузится…</div>
+        </div>
         <div class="f">
           <label>Цена в Китае</label>
           <div class="f2row">
@@ -812,6 +823,101 @@ function renderCalc(){
   else if(o.type === "hev") msg = "У гибрида в мощности указываем сумму ДВС и электромотора — от неё зависит льгота 160 л.с.";
   w.textContent = msg; w.className = "warn" + (msg ? " on" : "");
 }
+/* ================= каталог моделей (база drom → catalog.json) ================= */
+var CATALOG = null, PKV = [];
+function pkEl(id){ return document.getElementById(id); }
+function pkHint(t){ var h = pkEl("pkHint"); if (h) h.textContent = t; }
+function fmtCc(cc){ return cc ? String(cc).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " см³" : "электро"; }
+function guessType(name){
+  var n = String(name || "").toLowerCase();
+  if (/erev|range.?extender|генератор|增程/.test(n)) return "erev";
+  if (/dmi|dm-i|dm i|phev|hev|hybrid|гибрид|plug.?in/.test(n)) return "hev";
+  if (/(^|[^a-z])ev([^a-z]|$)/.test(n)) return "bev";
+  return "";
+}
+function pkOpt(sel, val, text){ var o = document.createElement("option"); o.value = val; o.textContent = text; sel.appendChild(o); return o; }
+function loadCatalog(){
+  function get(u){ return fetch(u, {cache:"force-cache"}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  get("catalog.json")
+    .catch(function(){ return get("https://proautochina.ru/catalog.json"); })
+    .then(function(d){
+      CATALOG = d;
+      var cn = [], other = [], models = 0, trims = 0;
+      d.brands.forEach(function(b){ (b[1] ? cn : other).push(b); models += b[2].length; b[2].forEach(function(m){ trims += m[1].length; }); });
+      var sel = pkEl("pkBrand");
+      sel.innerHTML = ""; pkOpt(sel, "", "Марка");
+      if (cn.length){
+        var g1 = document.createElement("optgroup"); g1.label = "Собраны в Китае · " + cn.length;
+        cn.forEach(function(b){ pkOpt(g1, b[0], b[0]); });
+        sel.appendChild(g1);
+      }
+      if (other.length){
+        var g2 = document.createElement("optgroup"); g2.label = "Другие марки · " + other.length;
+        other.forEach(function(b){ pkOpt(g2, b[0], b[0]); });
+        sel.appendChild(g2);
+      }
+      pkHint("В базе " + cn.length + " марок из Китая и ещё " + other.length + ", всего " + models + " моделей и " + trims + " комплектаций. Выберите марку.");
+    })
+    .catch(function(){
+      var b = pkEl("pkBrand");
+      b.innerHTML = ""; pkOpt(b, "", "каталог не загрузился"); b.disabled = true;
+      pkHint("Каталог не подгрузился — нет интернета или рядом нет файла catalog.json. Расчёт цел: впишите объём и мощность руками, как раньше.");
+    });
+}
+function fillModels(brand){
+  var ms = pkEl("pkModel"), ts = pkEl("pkTrim");
+  ms.innerHTML = ""; pkOpt(ms, "", "Модель"); ms.disabled = true;
+  ts.innerHTML = ""; pkOpt(ts, "", "Комплектация"); ts.disabled = true;
+  PKV = [];
+  if (!CATALOG || !brand){ pkHint("Выберите марку."); return; }
+  var b = null;
+  CATALOG.brands.forEach(function(x){ if (x[0] === brand) b = x; });
+  if (!b) return;
+  b[2].forEach(function(m){ pkOpt(ms, m[0], m[0] + " · " + m[1].length + " к."); });
+  ms.disabled = false;
+  pkHint(b[0] + ": " + b[2].length + " моделей. Выберите модель.");
+}
+function fillTrims(brand, model){
+  var ts = pkEl("pkTrim");
+  ts.innerHTML = ""; pkOpt(ts, "", "Комплектация"); ts.disabled = true;
+  PKV = [];
+  if (!CATALOG || !brand || !model) return;
+  var b = null, m = null;
+  CATALOG.brands.forEach(function(x){ if (x[0] === brand) b = x; });
+  if (b) b[2].forEach(function(x){ if (x[0] === model) m = x; });
+  if (!m) return;
+  m[1].forEach(function(t){
+    t[1].forEach(function(v){
+      PKV.push({brand: brand, model: model, trim: t[0], v: v});
+      var lab = (t[0] && t[0] !== "Стандарт" ? t[0] + " · " : "") + fmtCc(v[3]) + " · " + v[4] + " л.с. · " + v[1] + (v[2] ? "–" + v[2] : "");
+      pkOpt(ts, String(PKV.length - 1), lab);
+    });
+  });
+  ts.disabled = false;
+  pkHint(m[0] + ": " + PKV.length + " вариант(ов) комплектаций и моторов. Выберите строку — характеристики встанут в поля ниже.");
+}
+function applyPick(i){
+  var p = PKV[i]; if (!p) return;
+  var v = p.v;
+  pkEl("cCc").value = v[3] ? String(v[3]) : "";
+  pkEl("cHp").value = v[4] ? String(v[4]) : "";
+  if (!pkEl("cYear").value) pkEl("cYear").value = String(v[2] || v[1]);
+  var t = v[3] ? (guessType(p.brand + " " + p.model + " " + p.trim) || "ice") : "bev";
+  pkEl("cType").value = t;
+  pkEl("kwWrap").style.display = isElec(t) ? "block" : "none";
+  pkEl("cKw").value = "";
+  renderCalc();
+  var title = (p.trim && p.trim !== "Стандарт") ? " · " + p.trim : "";
+  var tail = "";
+  if (t === "bev") tail = " Электро: 30-мин мощность возьмите из ЭПТС, без неё считаю по пиковой.";
+  else if (t === "hev") tail = " Гибрид: в мощности нужна сумма ДВС и электромотора — в базе только ДВС.";
+  else if (t === "erev") tail = " Гибрид с генератором: 30-мин мощность — из ЭПТС.";
+  pkHint(p.brand + " " + p.model + title + " · " + fmtCc(v[3]) + " · " + v[4] + " л.с. — подставил. Год по базе: " + v[1] + (v[2] ? "–" + v[2] : "") + ", в расчёте оставил ваш. Проверьте тип." + tail);
+}
+pkEl("pkBrand").addEventListener("change", function(){ fillModels(this.value); });
+pkEl("pkModel").addEventListener("change", function(){ fillTrims(pkEl("pkBrand").value, this.value); });
+pkEl("pkTrim").addEventListener("change", function(){ if (this.value !== "") applyPick(+this.value); });
+
 document.querySelectorAll("#cIn,#cCc,#cHp,#cYear,#cCur,#cType,#cKw").forEach(function(el){
   el.addEventListener("input", renderCalc);
   el.addEventListener("change", renderCalc);
@@ -878,6 +984,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
 renderAnchor();
 renderCalc();
 loadRates();
+loadCatalog();
 </script>
 <script>
 /* ================= редактор сайта: пароль + сохранение на proautochina.ru ================= */
