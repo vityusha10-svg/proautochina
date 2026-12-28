@@ -889,7 +889,7 @@ function fillTrims(brand, model){
   m[1].forEach(function(t){
     t[1].forEach(function(v){
       PKV.push({brand: brand, model: model, trim: t[0], v: v});
-      var lab = (t[0] && t[0] !== "Стандарт" ? t[0] + " · " : "") + fmtCc(v[3]) + " · " + v[4] + " л.с. · " + v[1] + (v[2] ? "–" + v[2] : "");
+      var lab = (t[0] && !/^стандарт$/i.test(t[0]) ? t[0] + " · " : "") + fmtCc(v[3]) + " · " + v[4] + " л.с. · " + v[1] + (v[2] ? "–" + v[2] : "");
       pkOpt(ts, String(PKV.length - 1), lab);
     });
   });
@@ -901,7 +901,7 @@ function applyPick(i){
   var v = p.v;
   pkEl("cCc").value = v[3] ? String(v[3]) : "";
   pkEl("cHp").value = v[4] ? String(v[4]) : "";
-  if (!pkEl("cYear").value) pkEl("cYear").value = String(v[2] || v[1]);
+  pkEl("cYear").value = String(v[2] || v[1]);
   var t = v[3] ? (guessType(p.brand + " " + p.model + " " + p.trim) || "ice") : "bev";
   pkEl("cType").value = t;
   pkEl("kwWrap").style.display = isElec(t) ? "block" : "none";
@@ -912,7 +912,7 @@ function applyPick(i){
   if (t === "bev") tail = " Электро: 30-мин мощность возьмите из ЭПТС, без неё считаю по пиковой.";
   else if (t === "hev") tail = " Гибрид: в мощности нужна сумма ДВС и электромотора — в базе только ДВС.";
   else if (t === "erev") tail = " Гибрид с генератором: 30-мин мощность — из ЭПТС.";
-  pkHint(p.brand + " " + p.model + title + " · " + fmtCc(v[3]) + " · " + v[4] + " л.с. — подставил. Год по базе: " + v[1] + (v[2] ? "–" + v[2] : "") + ", в расчёте оставил ваш. Проверьте тип." + tail);
+  pkHint(p.brand + " " + p.model + title + " · " + fmtCc(v[3]) + " · " + v[4] + " л.с. — подставил. Год поставил " + (v[2] || v[1]) + " (по базе) — поправьте, если лот другого года. Проверьте тип." + tail);
 }
 pkEl("pkBrand").addEventListener("change", function(){ fillModels(this.value); });
 pkEl("pkModel").addEventListener("change", function(){ fillTrims(pkEl("pkBrand").value, this.value); });
