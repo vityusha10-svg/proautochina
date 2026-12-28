@@ -833,7 +833,7 @@ var TYPE_CALC = ["ice", "hev", "erev", "bev"];
 function typeLabel(t){ return TYPE_LABEL[t] || "ДВС"; }
 function pkOpt(sel, val, text){ var o = document.createElement("option"); o.value = val; o.textContent = text; sel.appendChild(o); return o; }
 function loadCatalog(){
-  function get(u){ return fetch(u, {cache:"force-cache"}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function get(u){ return fetch(u, {cache:"no-cache"}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }); }
   get("catalog.json")
     .catch(function(){ return get("https://proautochina.ru/catalog.json"); })
     .then(function(d){
